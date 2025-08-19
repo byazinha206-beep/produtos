@@ -1,0 +1,28 @@
+import os
+
+# Classe base Produto
+class Produto:
+    def __init__(self, nome, preco):
+        self.nome = nome
+        self.preco = preco
+
+    def __str__(self):
+        return f"{self.nome} | R$ {self.preco:.2f}"
+
+# Subclasse Eletrônico
+class Eletronico(Produto):
+    def __init__(self, nome, preco, garantia_meses):
+        super().__init__(nome, preco)
+        self.garantia_meses = garantia_meses
+
+    def __str__(self):
+        return f"{self.nome} | R$ {self.preco:.2f} | Garantia: {self.garantia_meses} meses"
+
+# Subclasse Comida
+class Comida(Produto):
+    def __init__(self, nome, preco, data_validade):
+        super().__init__(nome, preco)
+        self.data_validade = data_validade
+
+    def __str__(self):
+        return f"{self.nome} | R$ {self.preco:.2f} | Validade: {self.data_validade}"
